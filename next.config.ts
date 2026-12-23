@@ -30,7 +30,6 @@ const movedPaths: Array<[string, string]> = [
   ["/Images/profile.png", "/Images/kaushal-rathod-software-developer.webp"],
   ["/Images/profileimage.jpeg", "/Images/kaushal-rathod-outdoor-portrait.webp"],
   ["/Images/48jobs.png", "/Images/48jobs-logistics-job-portal.webp"],
-  ["/Images/Trukky-LMS.png", "/Images/trukky-lms-dashboard.webp"],
   ["/Images/image1.jpg", "/Images/laptop-coffee-workspace.webp"],
   ["/Images/image2.jpg", "/Images/laptop-working-from-cafe.webp"],
   ["/Images/image3.jpg", "/Images/developer-coding-in-cafe.webp"],

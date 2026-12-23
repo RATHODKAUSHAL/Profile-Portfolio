@@ -92,11 +92,11 @@ export default function FleetConnektPage() {
       <section className="pt-24 lg:pt-32">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <div className="section-label bg-[#ffeb3b]">Mobile application</div>
+            <div className="section-label bg-neutral-100">Mobile application</div>
             <h1 className="display-font mt-4 text-[clamp(2.2rem,6vw,4.25rem)] leading-[0.95]">
               FleetConnekt: logistics app for Indian highway transport
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-black/75 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">
               FleetConnekt connects verified transport agencies, modern document workflows, and route intelligence in one platform built for the realities of Indian highway logistics.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -108,11 +108,12 @@ export default function FleetConnektPage() {
               Explore the platform
             </Link>
           </div>
-          <div className="soft-card soft-shadow overflow-hidden bg-[#ffeb3b] p-2 sm:p-3">
+          <div className="soft-card soft-shadow overflow-hidden bg-neutral-100 p-2 sm:p-3">
             <Image
               src={banner}
               alt="FleetConnekt mobile application banner"
               className="w-full rounded-[15px] object-cover"
+              style={{ filter: "none" }}
               priority
             />
           </div>
@@ -143,6 +144,7 @@ export default function FleetConnektPage() {
                   alt={isLoopCopy ? "" : screen.alt}
                   className="h-full w-full object-cover"
                   sizes="(max-width: 640px) 190px, 240px"
+                  style={{ filter: "none" }}
                 />
               </div>
               );
@@ -158,7 +160,7 @@ export default function FleetConnektPage() {
             <h2 className="display-font mt-3 text-[clamp(1.8rem,5vw,3.25rem)] leading-none">
               A practical platform for road freight.
             </h2>
-            <p className="mt-4 text-base leading-7 text-black/75 sm:text-lg">
+            <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
               An Indian logistics platform focused on road and highway freight, positioned as a verified transporter directory and digital documentation tool for the trucking industry.
             </p>
           </header>
@@ -166,25 +168,25 @@ export default function FleetConnektPage() {
           <div className="grid gap-6 lg:grid-cols-3">
             {services.map((service, index) => (
               <article key={service.title} className="soft-card soft-shadow flex flex-col gap-4 p-5 sm:p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-black bg-[#ffeb3b] font-bold">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 font-bold">
                   0{index + 1}
                 </span>
                 <h3 className="text-xl font-bold">{service.title}</h3>
-                <p className="text-sm leading-6 text-black/75">{service.body}</p>
+                <p className="text-sm leading-6 text-neutral-600">{service.body}</p>
               </article>
             ))}
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <section className="soft-section bg-[#dbe7ff] p-5 sm:p-6">
+            <section className="soft-section bg-neutral-100 p-5 sm:p-6">
               <h2 className="display-font text-2xl">Who it&apos;s for</h2>
-              <p className="mt-3 leading-7 text-black/75">
+              <p className="mt-3 leading-7 text-neutral-600">
                 Transporters and fleet owners, dispatchers, manufacturers and traders, and third-party logistics teams that need to find dependable carriers or streamline freight paperwork.
               </p>
             </section>
-            <section className="soft-section bg-[#fff3ad] p-5 sm:p-6">
+            <section className="soft-section bg-neutral-100 p-5 sm:p-6">
               <h2 className="display-font text-2xl">Access and business model</h2>
-              <p className="mt-3 leading-7 text-black/75">
+              <p className="mt-3 leading-7 text-neutral-600">
                 Directory search is free, while LR generation is presented through a quote-led flow. Transporters can register and list themselves, with enterprise options for API integration, custom LR terms, and bulk industrial suppliers.
               </p>
             </section>
@@ -192,7 +194,7 @@ export default function FleetConnektPage() {
 
           <aside className="soft-section bg-white p-5 sm:p-6">
             <h2 className="display-font text-2xl">Notable details</h2>
-            <ul className="mt-4 grid list-disc gap-2 pl-5 text-sm leading-6 text-black/75">
+            <ul className="mt-4 grid list-disc gap-2 pl-5 text-sm leading-6 text-neutral-600">
               <li>Based in Ahmedabad, Gujarat.</li>
               <li>Designed as a directory and facilitator; users should independently verify listing details and credentials before transacting.</li>
               <li>The site identifies the platform as new, with “Since 2026” and a July 2026 site stamp.</li>
@@ -206,7 +208,7 @@ export default function FleetConnektPage() {
               Discuss a similar app
             </Link>
             <Link className="soft-btn" href="/projects">
-              More projects by Kaushal Rathod
+              More projects
             </Link>
             <Link className="soft-btn" href="/skills">
               React Native &amp; Expo skills

@@ -3,6 +3,7 @@ import HomeCTA from "@/components/sections/HomeCTA";
 import HomeFeaturedProjects from "@/components/sections/HomeFeaturedProjects";
 import HomeHero from "@/components/sections/HomeHero";
 import HomeLatestPosts from "@/components/sections/HomeLatestPosts";
+import HomeNow from "@/components/sections/HomeNow";
 import HomeExpertise, { homeFaqs } from "@/components/sections/HomeExpertise";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -43,7 +44,7 @@ export default function Home() {
         name: "Kaushal Rathod: Software Developer",
         description: pageDescription,
         url: absoluteUrl("/"),
-        dateModified: "2026-11-05",
+        dateModified: "2026-12-23",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
       },
@@ -66,6 +67,7 @@ export default function Home() {
       <HomeFeaturedProjects />
       <HomeExpertise />
       <HomeLatestPosts />
+      <HomeNow />
       <HomeCTA />
     </main>
   );

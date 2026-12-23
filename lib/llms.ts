@@ -21,10 +21,12 @@ export const keyFacts = [
 ];
 
 export const llmsProjects = [
-  `[FleetConnekt](${siteUrl}/projects/fleetconnekt): Mobile-first logistics platform for Indian highway transport, with a verified transporter directory, digital lorry receipt generation and connected fleet operations.`,
+  `[Trukky Enterprise](${siteUrl}/projects/trukky-enterprise): Transport management system for Indian road freight with bookings, vendor bidding, live truck tracking, vendor KYC, cargo insurance and a prepaid company wallet (Next.js, Laravel, PostgreSQL). Live at https://enterprise.trukky.com.`,
+  `[Parcel Measurement](${siteUrl}/projects/parcel-measurement): Android and iOS app, in development, that measures cargo length, width and height from the phone camera with no depth sensor, using ARCore/ARKit and on-device segmentation (React Native, Expo, Swift, Kotlin).`,
+  `[Oryen Solutions website](${siteUrl}/projects/oryen-solutions): Software company website built from scratch with technical SEO, JSON-LD and GEO (llms.txt, AI crawler access) (Next.js). Live at https://oryensolutions.com.`,
+  `[FleetConnekt](${siteUrl}/projects/fleetconnekt): Mobile-first logistics platform for Indian highway transport, with a verified transporter directory, digital lorry receipt generation and connected fleet operations (React Native, Expo).`,
   `[48jobs.com](https://48jobs.com): Logistics hiring platform with candidate onboarding, role-based access and verification workflows (Next.js, Node.js, PostgreSQL).`,
-  `[Trukky LMS](${siteUrl}/projects): Internal learning management system for logistics teams with progress tracking, content management and analytics (Laravel, React, TypeScript, MySQL).`,
-  `[Zestify](${siteUrl}/projects): E-commerce storefront and admin suite with product catalog workflows and checkout UX improvements (Next.js, Prisma, PostgreSQL, Tailwind CSS).`,
+  `[Zestify](${siteUrl}/projects#zestify): E-commerce storefront and admin suite with product catalog workflows and checkout UX improvements (Next.js, Prisma, PostgreSQL, Tailwind CSS).`,
 ];
 
 export const llmsPages = [

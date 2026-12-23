@@ -45,8 +45,6 @@ export type BlogPost = {
     name: string
     title: string
   }
-  coverImage: string
-  ogImage: string
   takeaways?: string[]
   faqs?: Array<{
     question: string
@@ -98,6 +96,507 @@ const withReadTime = (post: BlogPostSource): BlogPost => ({
 
 const blogPostSources: BlogPostSource[] = [
   {
+    slug: "outsourcing-software-development-to-india-guide",
+    title: "Outsourcing Software Development to India: A Developer's Honest Guide for 2026",
+    seoTitle: "Outsourcing Software Development to India | Kaushal Rathod",
+    description:
+      "Outsourcing software development to India? A developer in Ahmedabad explains how to choose a partner, avoid common mistakes and keep ownership of your code.",
+    date: "2026-12-23",
+    dateLabel: "Dec 23, 2026",
+    category: "Outsourcing",
+    tags: ["Outsourcing", "India", "Hiring Developers", "Project Management"],
+    keywords: [
+      "outsourcing software development to India",
+      "outsource software development to India",
+      "hire software developers in India",
+      "offshore software development India",
+      "software development partner India",
+      "Indian software developer for startups",
+      "remote developer India time zone",
+    ],
+    author: {
+      name: "Kaushal Rathod",
+      title: "Software Developer",
+    },
+    takeaways: [
+      "Outsourcing to India works best when you buy outcomes and clear communication, not just a low hourly rate.",
+      "Start with a small paid pilot before you commit to a full project.",
+      "Own your code, repositories, domains and cloud accounts from day one.",
+      "Plan for the time difference: India (IST, UTC+5:30) overlaps well with European working hours and with early mornings in the US.",
+      "A written scope, weekly demos and a shared task board prevent most outsourcing failures.",
+    ],
+    faqs: [
+      {
+        question: "Is outsourcing software development to India still a good idea in 2026?",
+        answer:
+          "Yes, if you choose the partner carefully. India has a very large pool of experienced web and mobile developers. The projects that go well are the ones with a clear scope, regular demos and direct access to the people writing the code.",
+      },
+      {
+        question: "How do I protect my code and ideas when I outsource to India?",
+        answer:
+          "Sign an agreement that assigns all intellectual property to you, add an NDA if needed, and keep the Git repository, cloud accounts, domains and app store accounts under your own company. Give the developers access instead of letting them own these accounts.",
+      },
+      {
+        question: "What is the time difference when working with developers in India?",
+        answer:
+          "India uses IST (UTC+5:30) all year. That gives several shared working hours with the UK and Europe, and a morning overlap with the US East Coast if the team starts or finishes a little earlier or later.",
+      },
+      {
+        question: "Should I hire a freelancer or an agency in India?",
+        answer:
+          "A freelancer is often the best fit for a focused product or an MVP where you want to talk directly to the developer. An agency makes sense when you need several roles at once, such as design, backend, mobile and QA, under one contract.",
+      },
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text:
+          "I'm a software developer in Ahmedabad, India, and I build web platforms and mobile apps for companies at home and abroad. People who ask me about outsourcing usually have the same worry: will it save money, or will it turn into months of missed deadlines? This guide is my honest answer, written from the developer's side of the table.",
+      },
+      {
+        type: "heading",
+        text: "Why companies outsource software development to India",
+      },
+      {
+        type: "list",
+        items: [
+          "**A large talent pool.** India has a huge number of developers working with modern stacks such as Next.js, React, Node.js, Laravel, React Native and Flutter.",
+          "**Lower total cost.** Rates are usually lower than in Western Europe or the US, but the real saving comes from a team that ships the right thing the first time.",
+          "**Useful time zones.** Work can continue while your own team is offline, and there is still enough overlap for daily calls.",
+          "**English as a working language.** Most Indian tech teams write specs, code reviews and documentation in English.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Why outsourcing projects fail (and it is rarely the code)",
+      },
+      {
+        type: "paragraph",
+        text:
+          "When an outsourced project goes wrong, the cause is usually not a lack of skill. It is a vague brief, no one checking progress for weeks, or a partner who says yes to everything. These are the patterns I see most often:",
+      },
+      {
+        type: "list",
+        items: [
+          "A one-page idea turned into a fixed price without a written list of features.",
+          "Weeks without a working demo, so problems are discovered too late.",
+          "The client talks to a salesperson, never to the developer building the product.",
+          "The agency owns the repository, the server and the app store account, so leaving is painful.",
+          "No tests and no staging environment, so every release breaks something else.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "How to choose a software development partner in India",
+      },
+      {
+        type: "list",
+        items: [
+          "**Look at real, live work.** Ask for products you can open and use, not just screenshots. Case studies should explain what was built and what the developer actually did.",
+          "**Talk to the person who will write the code.** A 30-minute call tells you more about communication than any proposal.",
+          "**Ask how they would build it.** A good developer asks questions about your users and pushes back on features that add cost without value.",
+          "**Check how they work.** Version control, code review, automated tests, a staging server and a release process are signs of a professional team.",
+          "**Start with a paid pilot.** One or two weeks on a small, real feature shows quality, speed and communication before you sign a big contract.",
+        ],
+      },
+      {
+        type: "tip",
+        title: "Keep ownership from day one",
+        text:
+          "Create the GitHub or GitLab organisation, the cloud account, the domain and the app store accounts under your company, then invite the developers. If the relationship ends, you keep everything.",
+      },
+      {
+        type: "heading",
+        text: "Engagement models: fixed price, time and material, or a dedicated developer",
+      },
+      {
+        type: "list",
+        items: [
+          "**Fixed price** suits a small, well-defined scope. It needs a detailed feature list, otherwise every change becomes a negotiation.",
+          "**Time and material** suits products that will change as you learn from users. You pay for the hours worked and can change priorities every week.",
+          "**A dedicated developer or team** suits long-term products. The same people stay on your product and build deep knowledge of it.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Making the time difference work for you",
+      },
+      {
+        type: "paragraph",
+        text:
+          "India is on IST (UTC+5:30) all year round. In practice that means a comfortable overlap with the UK and Europe during their morning and early afternoon, and a short overlap with the US East Coast early in the morning. Agree on two or three fixed hours for calls, and do everything else in writing: a shared task board, short written updates and recorded demos.",
+      },
+      {
+        type: "example",
+        title: "A simple weekly rhythm that works",
+        text:
+          "Monday: agree the goals for the week. Daily: a short written update with what was done, what is next and any blockers. Friday: a live demo on the staging server and a quick review of priorities.",
+      },
+      {
+        type: "heading",
+        text: "What this looks like in real projects",
+      },
+      {
+        type: "paragraph",
+        text:
+          "[Trukky Enterprise](/projects/trukky-enterprise) is a transport management system I work on, with a Next.js frontend, a Laravel API, automated tests and scripted releases. Process like this is what keeps a product stable as it grows. The [Oryen Solutions website](/projects/oryen-solutions) is a different kind of project: a marketing site I built from scratch with technical SEO and GEO, so the company is found on Google and in AI answers.",
+      },
+      {
+        type: "heading",
+        text: "A checklist before you sign",
+      },
+      {
+        type: "list",
+        items: [
+          "A written scope with features, user roles and what is out of scope.",
+          "An agreement that gives you full ownership of code and designs.",
+          "Your own repository, cloud, domain and store accounts.",
+          "A demo schedule and a named point of contact.",
+          "A staging environment and a definition of done for each feature.",
+          "A plan for support and bug fixes after launch.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text:
+          "If you are planning to outsource a web or mobile project to India, I'm happy to look at your idea and tell you honestly how I would approach it. You can [see my projects](/projects) or [send me a short brief](/contact).",
+      },
+    ],
+  },
+  {
+    slug: "react-native-app-development-cost-europe-2026",
+    title: "How Much Does React Native App Development Cost in Europe in 2026?",
+    seoTitle: "React Native App Cost in Europe (2026) | Kaushal Rathod",
+    description:
+      "What does a React Native app cost in Europe in 2026? What drives cross-platform app cost, how to estimate it, and how far to trust online cost estimates.",
+    date: "2026-12-23",
+    dateLabel: "Dec 23, 2026",
+    category: "App Development Cost",
+    tags: ["React Native", "Cross-Platform", "App Cost", "Estimation"],
+    keywords: [
+      "how much does React Native app development cost in Europe in 2026",
+      "React Native app development cost",
+      "cross-platform app development cost",
+      "mobile app cost Europe 2026",
+      "online cost estimates",
+      "app cost calculator",
+      "React Native vs native app cost",
+    ],
+    author: {
+      name: "Kaushal Rathod",
+      title: "Software Developer",
+    },
+    takeaways: [
+      "The cost of a React Native app is mostly hours multiplied by an hourly rate, so the scope matters more than the framework.",
+      "One codebase for iOS and Android usually costs less than two native apps, but native modules, complex animations and offline sync add time.",
+      "The backend, admin panel, design, testing and app store release are often bigger than the app screens themselves.",
+      "Online cost estimates are useful for a first range, but only a written scope gives a price you can plan around.",
+      "Budget for maintenance every year: OS updates, library upgrades and store policy changes never stop.",
+    ],
+    faqs: [
+      {
+        question: "Is a React Native app cheaper than building separate iOS and Android apps?",
+        answer:
+          "Usually, yes. Most of the code, the screens and the business logic are shared between iOS and Android, so you build and test one app instead of two. Features that need custom native code, such as advanced camera or AR features, reduce the saving because that part is written twice.",
+      },
+      {
+        question: "What makes a React Native app expensive?",
+        answer:
+          "The biggest cost drivers are the number of screens and user roles, the backend and admin panel, integrations such as payments, maps and chat, offline support, custom native modules, the design level, testing and the work needed to publish and maintain the app.",
+      },
+      {
+        question: "Are online app cost calculators accurate?",
+        answer:
+          "They are good for a quick first range, because they add up typical effort for common features. They cannot see your edge cases, integrations or quality expectations, so treat the number as a starting point for a conversation, not a quote.",
+      },
+      {
+        question: "How can I reduce the cost of a cross-platform app?",
+        answer:
+          "Launch with a small MVP, use proven services for authentication, payments and notifications instead of building them, share one backend between web and mobile, and keep the first design simple. Add features once real users ask for them.",
+      },
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text:
+          "It is the first question almost every founder asks: how much will my app cost? The honest answer is \"it depends\", but that is not useful on its own. In this guide I explain what actually drives the cost of a React Native app for a company in Europe in 2026, show a simple way to estimate it yourself, and explain how far you can trust online cost estimates.",
+      },
+      {
+        type: "note",
+        title: "About the numbers in this article",
+        text:
+          "Rates and hours below are examples to show the method. They are not market data. Rates vary a lot between countries, freelancers and agencies, so always replace them with the quotes you actually receive.",
+      },
+      {
+        type: "heading",
+        text: "Why cross-platform app development often costs less",
+      },
+      {
+        type: "paragraph",
+        text:
+          "React Native lets one team build an iOS and an Android app from one TypeScript codebase. Screens, navigation, business logic and API calls are written once. Compared with two separate native apps, that usually means less development, one set of tests and one release process. That is why cross-platform app development cost is often lower for typical business apps such as booking, delivery, marketplace or internal tools.",
+      },
+      {
+        type: "paragraph",
+        text:
+          "The saving shrinks when an app needs deep device features. In my [Parcel Measurement](/projects/parcel-measurement) app, the measuring maths and screens are shared React Native code, but cargo detection and the AR scanner needed separate Swift and Kotlin modules. That native part is built and tested twice, once per platform.",
+      },
+      {
+        type: "heading",
+        text: "What drives the cost of a React Native app",
+      },
+      {
+        type: "list",
+        items: [
+          "**Screens and user roles.** A customer app with 10 screens is very different from an app with customer, driver and admin roles.",
+          "**Backend and admin panel.** The API, database and admin dashboard are often as big as the app itself.",
+          "**Integrations.** Payments, maps, chat, push notifications, analytics and third-party APIs each add design, build and testing time.",
+          "**Offline support and sync.** Apps that must work without a connection need careful data handling.",
+          "**Native modules.** Camera, AR, Bluetooth or background location features may need Swift and Kotlin code.",
+          "**Design.** A clean standard design costs far less than custom illustrations and complex animations.",
+          "**Quality and release.** Testing on real devices, fixing edge cases, store listings and review all take time.",
+          "**Maintenance.** New iOS and Android versions, library upgrades and store policy changes need regular work after launch.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "A simple way to estimate your app yourself",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Every honest estimate follows the same idea: list the features, estimate hours for each, add time for testing and project management, then multiply by the hourly rate. Here is the method as a small formula:",
+      },
+      {
+        type: "code",
+        language: "text",
+        code:
+          "feature hours      = sum of the hours for every feature\nproject hours      = feature hours x 1.3   (testing, fixes, meetings, release)\nestimated cost     = project hours x hourly rate\nbudget to plan for = estimated cost x 1.15 to 1.25 (unknowns)\n",
+      },
+      {
+        type: "example",
+        title: "Worked example (illustrative numbers only)",
+        text:
+          "Imagine an MVP with sign-in, a profile, a list and detail screen, bookings, push notifications and a simple admin panel. Say the features add up to about 400 hours. With 30% for testing and release, that is about 520 project hours. At an example rate of €50 per hour, that is €26,000; at an example rate of €90 per hour, it is €46,800. Add a buffer of 15 to 25% for unknowns. The same scope can produce very different totals depending on who builds it.",
+      },
+      {
+        type: "heading",
+        text: "How much does React Native app development cost in Europe in 2026?",
+      },
+      {
+        type: "paragraph",
+        text:
+          "For a company in Europe, the final price depends mainly on two things: how big the first version is, and whether you work with a local agency, a local freelancer or a remote developer in another country, such as India. The formula above lets you compare offers fairly. Ask each partner for their hours per feature, not just a total, and you will quickly see who has understood your app.",
+      },
+      {
+        type: "tip",
+        title: "Compare quotes by hours, not just by totals",
+        text:
+          "Two quotes with the same total can hide very different assumptions. Ask for a breakdown of features and hours, what is included in testing, and what happens after launch.",
+      },
+      {
+        type: "heading",
+        text: "Can you trust online cost estimates?",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Online cost estimates and app cost calculators are popular because they give a number in a minute. Most of them work the same way: you pick a platform, tick features such as login, payments or chat, and the tool adds up typical hours for each feature and multiplies them by an average rate. I built one of these myself, a project cost calculator for the [Oryen Solutions website](/projects/oryen-solutions), so I know both their strengths and their limits.",
+      },
+      {
+        type: "list",
+        items: [
+          "**Good for:** a first range, comparing a small MVP with a bigger version, and seeing which features cost the most.",
+          "**Not good for:** your specific integrations, edge cases, quality level, legacy systems or regulatory requirements.",
+          "**How to use them:** take the range as a starting point, then turn it into a written scope and ask developers to estimate that scope.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Five ways to keep your app budget under control",
+      },
+      {
+        type: "list",
+        items: [
+          "Launch an MVP with only the features needed to test your idea with real users.",
+          "Use proven services for authentication, payments and notifications instead of building them from scratch.",
+          "Share one backend between your website, admin panel and mobile app.",
+          "Ship to a small group first using TestFlight and Google Play internal testing.",
+          "Plan a yearly maintenance budget from the start.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text:
+          "If you want a realistic estimate for your own React Native app, [send me your idea](/contact) with the main features. I will reply with the questions that matter and an honest view of the scope. You can also look at my [mobile app projects](/projects) first.",
+      },
+    ],
+    sources: [
+      { label: "React Native documentation", url: "https://reactnative.dev/docs/getting-started" },
+      { label: "Expo documentation", url: "https://docs.expo.dev/" },
+    ],
+  },
+  {
+    slug: "reliable-ai-automation-for-small-business",
+    title: "Reliable AI Automation for Small Business: What Works and What to Avoid",
+    seoTitle: "Reliable AI Automation for Small Business | Kaushal Rathod",
+    description:
+      "Reliable AI automation for small business: which tasks to automate first, how to keep people in control, and how to stop AI from making expensive mistakes.",
+    date: "2026-12-23",
+    dateLabel: "Dec 23, 2026",
+    category: "AI Automation",
+    tags: ["AI Automation", "Small Business", "Workflow Automation", "On-Device ML"],
+    keywords: [
+      "reliable AI automation for small business",
+      "AI automation for small business",
+      "business process automation with AI",
+      "AI workflow automation",
+      "human in the loop AI",
+      "AI automation mistakes",
+      "on-device machine learning",
+    ],
+    author: {
+      name: "Kaushal Rathod",
+      title: "Software Developer",
+    },
+    takeaways: [
+      "Automate boring, repetitive tasks with clear inputs before you try anything ambitious.",
+      "Use normal code and rules wherever they work, and AI only for the messy parts.",
+      "A reliable system knows when it is unsure and hands the task to a person.",
+      "Log every automated decision so you can check, correct and improve it.",
+      "Measure time saved and error rates; stop automations that do not pay off.",
+    ],
+    faqs: [
+      {
+        question: "What is the best first AI automation for a small business?",
+        answer:
+          "Start with a high-volume, low-risk task where mistakes are easy to spot, such as sorting incoming emails, pulling details out of invoices or drafting replies that a person approves before they are sent.",
+      },
+      {
+        question: "How do I make AI automation reliable?",
+        answer:
+          "Combine rules and AI, validate every AI output against simple checks, set a confidence threshold below which a person reviews the task, keep a log of every decision, and monitor errors and costs every week.",
+      },
+      {
+        question: "Is AI automation safe for customer data?",
+        answer:
+          "It can be, if you choose where the data goes. Send only the fields the AI needs, use providers with clear data policies, and for sensitive data consider processing on the device or on your own servers. My Parcel Measurement app, for example, analyses camera photos entirely on the phone.",
+      },
+      {
+        question: "Should AI automations make decisions on their own?",
+        answer:
+          "Only for low-risk, reversible actions. For payments, refunds, legal or medical topics, and anything sent to customers, let the AI prepare the work and let a person approve it.",
+      },
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text:
+          "AI automation can save a small business hours every week, but only if it can be trusted. An automation that is right 90% of the time and silently wrong the rest can cost more than it saves. In this guide I share how I think about reliable AI automation for small business: what to automate first, how to design for mistakes, and when to keep a person in the loop.",
+      },
+      {
+        type: "heading",
+        text: "Start with boring, repetitive work",
+      },
+      {
+        type: "paragraph",
+        text:
+          "The best first automations are not impressive. They are tasks your team does many times a day, with clear inputs and an easy way to check the result. Good candidates include:",
+      },
+      {
+        type: "list",
+        items: [
+          "Sorting and tagging incoming emails, form submissions or support tickets.",
+          "Pulling names, amounts and dates out of invoices, receipts or purchase orders.",
+          "Drafting replies to common customer questions for a person to approve.",
+          "Summarising long documents, calls or chat threads into a few key points.",
+          "Moving data between tools, such as from a form into a CRM or spreadsheet.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Rules first, AI second",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Many automation problems do not need AI at all. If a rule can do the job, such as \"if the subject contains an order number, send it to the orders queue\", use the rule. It is faster, cheaper and always gives the same answer. Use AI only for the parts that rules cannot handle well: free-form text, messy documents, images and language.",
+      },
+      {
+        type: "heading",
+        text: "Design for mistakes: let the system say \"I'm not sure\"",
+      },
+      {
+        type: "paragraph",
+        text:
+          "The most important feature of a reliable automation is knowing when not to act. In my [Parcel Measurement](/projects/parcel-measurement) app, which measures cargo with the phone camera, the app refuses to give a result when the cargo is cut off, no floor is found, or the photos cannot pin a dimension down. It explains why and asks for a better angle. A wrong measurement would be worse than no measurement.",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Business automations should work the same way. Every AI step should produce a result and a reason to trust it, and anything below your threshold should go to a person.",
+      },
+      {
+        type: "list",
+        items: [
+          "**Validate outputs.** Check that an extracted amount is a number, a date is a real date and an email address looks valid.",
+          "**Set thresholds.** Low-confidence results go to a review queue instead of being applied automatically.",
+          "**Keep a human in the loop** for anything sent to customers or anything involving money.",
+          "**Have a fallback.** If the AI service is slow or down, the task should wait in a queue, not disappear.",
+        ],
+      },
+      {
+        type: "example",
+        title: "Example: invoice processing with a review step",
+        text:
+          "An invoice arrives by email. A rule recognises the supplier. AI extracts the invoice number, date and total. The system checks that the total matches the line items and that the invoice is not a duplicate. If every check passes, the invoice goes into the accounting tool as a draft; if any check fails, it lands in a review list with the reason highlighted.",
+      },
+      {
+        type: "heading",
+        text: "Protect your data and your customers' data",
+      },
+      {
+        type: "list",
+        items: [
+          "Send the AI only the fields it needs, not whole customer records.",
+          "Choose providers whose data retention and training policies you have actually read.",
+          "For sensitive data, consider on-device or self-hosted processing. Parcel Measurement runs its image analysis on the phone, and photos are deleted as soon as they are read.",
+          "Tell customers when they are talking to an automated system.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Log everything and measure the results",
+      },
+      {
+        type: "paragraph",
+        text:
+          "Store the input, the AI output, the checks that ran and the final action for every automated task. This log lets you find mistakes, improve prompts and rules, and prove the automation is working. Each week, look at three numbers: tasks handled automatically, tasks sent to review, and errors found later. If an automation does not save real time, switch it off.",
+      },
+      {
+        type: "heading",
+        text: "A quick reliability checklist",
+      },
+      {
+        type: "list",
+        items: [
+          "The task is repetitive, high-volume and easy to check.",
+          "Rules handle everything they can; AI handles only the messy part.",
+          "Every AI output is validated before it is used.",
+          "Low-confidence results go to a person.",
+          "Customer-facing and money-related actions need approval.",
+          "There is a fallback when the AI service fails.",
+          "Every decision is logged, and results are reviewed weekly.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text:
+          "If you have a repetitive process in your business and wonder whether it can be automated reliably, [tell me about it](/contact). I'll give you an honest view of what is worth automating and what is better left to people. You can also read more about [the services I offer](/services).",
+      },
+    ],
+  },
+  {
     slug: "today-i-learned-expo-react-native-push-notifications",
     title: "Today I Learned: Push Notifications in Expo React Native",
     seoTitle: "Expo Push Notifications in React Native | Kaushal Rathod",
@@ -120,8 +619,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/laptop-coffee-workspace.webp",
-    ogImage: "/Images/laptop-coffee-workspace.webp",
     takeaways: [
       "Remote push notifications require a development build; Expo Go on Android does not support them from SDK 53 onward.",
       "Create an Android notification channel before requesting permission so the Android 13 prompt can appear correctly.",
@@ -302,8 +799,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/office-desk-setup.webp",
-    ogImage: "/Images/office-desk-setup.webp",
     content: [
       {
         type: "paragraph",
@@ -389,8 +884,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/developer-coding-in-cafe.webp",
-    ogImage: "/Images/developer-coding-in-cafe.webp",
     content: [
       {
         type: "paragraph",
@@ -468,8 +961,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/laptop-coffee-workspace.webp",
-    ogImage: "/Images/laptop-coffee-workspace.webp",
     content: [
       {
         type: "paragraph",
@@ -549,8 +1040,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/laptop-working-from-cafe.webp",
-    ogImage: "/Images/laptop-working-from-cafe.webp",
     content: [
       {
         type: "paragraph",
@@ -621,8 +1110,6 @@ const blogPostSources: BlogPostSource[] = [
       name: "Kaushal Rathod",
       title: "Software Developer",
     },
-    coverImage: "/Images/developer-coding-in-cafe.webp",
-    ogImage: "/Images/developer-coding-in-cafe.webp",
     content: [
       {
         type: "paragraph",

@@ -5,6 +5,7 @@ import { experiences, formatDuration } from "@/lib/experience";
 import { siteOgImage } from "@/lib/og";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { breadcrumbSchema, personId } from "@/lib/seo";
+import { Download } from "lucide-react";
 import PrintButton from "./PrintButton";
 
 // Rebuild daily so the "Present" role duration stays current.
@@ -45,19 +46,29 @@ const skillGroups = [
 
 const projects = [
   {
+    name: "Trukky Enterprise",
+    href: "/projects/trukky-enterprise",
+    text: "Transport management system for Indian road freight: bookings, vendor bidding, live tracking, cargo insurance and a prepaid wallet (Next.js, Laravel, PostgreSQL).",
+  },
+  {
+    name: "Parcel Measurement",
+    href: "/projects/parcel-measurement",
+    text: "In development: Android and iOS app that measures cargo L × W × H from the phone camera (React Native, ARCore/ARKit, ML Kit, Swift, Kotlin).",
+  },
+  {
     name: "FleetConnekt",
     href: "/projects/fleetconnekt",
     text: "Mobile-first logistics app for Indian highway transport: verified transporter directory and digital lorry receipts.",
   },
   {
     name: "48jobs.com",
-    href: "/projects",
+    href: "/projects#48jobs",
     text: "Logistics hiring platform with candidate onboarding, role-based access and verification workflows (Next.js, Node.js, PostgreSQL).",
   },
   {
-    name: "Trukky LMS",
-    href: "/projects",
-    text: "Internal learning platform for logistics teams with progress tracking and analytics (Laravel, React, MySQL).",
+    name: "Oryen Solutions website",
+    href: "/projects/oryen-solutions",
+    text: "Software company website built from scratch with technical SEO, JSON-LD and GEO (Next.js).",
   },
 ];
 
@@ -88,7 +99,7 @@ export default function ResumePage() {
       <section className="pt-24 pb-24 lg:pt-32 lg:pb-32">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
           <div className="soft-section bg-white p-6 sm:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-6 border-b-[3px] border-black pb-6">
+            <div className="flex flex-wrap items-start justify-between gap-6 border-b border-neutral-200 pb-6">
               <div>
                 <h1 className="display-font text-[clamp(2rem,6vw,3.25rem)] leading-[0.95]">
                   Kaushal Rathod&apos;s resume
@@ -119,12 +130,22 @@ export default function ResumePage() {
                   </li>
                 </ul>
               </div>
-              <PrintButton />
+              <div className="no-print flex flex-wrap gap-3">
+                {/* Regenerate with `npm run resume:pdf` after changing this page. */}
+                <a
+                  className="soft-btn soft-btn-accent"
+                  href="/kaushal-rathod-resume.pdf"
+                  download
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
+                </a>
+                <PrintButton />
+              </div>
             </div>
 
             <section className="mt-8" aria-labelledby="summary-title">
               <h2 id="summary-title" className="resume-heading">Summary</h2>
-              <p className="mt-3 leading-7 text-black/80">{author.longBio}</p>
+              <p className="mt-3 leading-7 text-neutral-600">{author.longBio}</p>
             </section>
 
             <section className="mt-8" aria-labelledby="experience-title">
@@ -136,16 +157,16 @@ export default function ResumePage() {
                       <h3 className="text-lg font-bold">
                         {experience.role}, {experience.company}
                       </h3>
-                      <p className="text-sm font-semibold text-black/60">
+                      <p className="text-sm font-semibold text-neutral-500">
                         {experience.period} · {formatDuration(experience.start, experience.end)}
                       </p>
                     </div>
-                    <ul className="mt-2 grid list-disc gap-1 pl-5 text-sm leading-6 text-black/80">
+                    <ul className="mt-2 grid list-disc gap-1 pl-5 text-sm leading-6 text-neutral-600">
                       {experience.achievements.map((achievement) => (
                         <li key={achievement}>{achievement}</li>
                       ))}
                     </ul>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.08em] text-black/60">
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.08em] text-neutral-500">
                       {experience.technologies.join(" · ")}
                     </p>
                   </li>
@@ -159,7 +180,7 @@ export default function ResumePage() {
                 {skillGroups.map((group) => (
                   <div key={group.title} className="contents">
                     <dt className="font-bold">{group.title}</dt>
-                    <dd className="text-black/80">{group.items.join(", ")}</dd>
+                    <dd className="text-neutral-600">{group.items.join(", ")}</dd>
                   </div>
                 ))}
               </dl>
@@ -167,10 +188,10 @@ export default function ResumePage() {
 
             <section className="mt-8" aria-labelledby="projects-title">
               <h2 id="projects-title" className="resume-heading">Selected projects</h2>
-              <ul className="mt-4 grid gap-3 text-sm leading-6 text-black/80">
+              <ul className="mt-4 grid gap-3 text-sm leading-6 text-neutral-600">
                 {projects.map((project) => (
                   <li key={project.name}>
-                    <Link className="font-bold underline underline-offset-4" href={project.href}>
+                    <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href={project.href}>
                       {project.name}
                     </Link>
                     : {project.text}
@@ -179,13 +200,13 @@ export default function ResumePage() {
               </ul>
             </section>
 
-            <p className="no-print mt-10 border-t-[3px] border-black pt-6 text-sm text-black/70">
+            <p className="no-print mt-10 border-t border-neutral-200 pt-6 text-sm text-neutral-600">
               More detail on the{" "}
-              <Link className="font-bold underline underline-offset-4" href="/experience">
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/experience">
                 experience page
               </Link>
               , or{" "}
-              <Link className="font-bold underline underline-offset-4" href="/contact">
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/contact">
                 hire Kaushal Rathod
               </Link>{" "}
               for your project.

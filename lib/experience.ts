@@ -18,7 +18,7 @@ export const experiences: Experience[] = [
     company: "Trukky",
     period: "February 2025 – Present",
     start: "2025-02",
-    accent: "bg-[#ffeb3b]",
+    accent: "bg-neutral-100",
     summary:
       "I build and maintain logistics products across the frontend, backend, and data layer, turning operational requirements into reliable workflows used by internal teams and customers.",
     achievements: [
@@ -34,7 +34,7 @@ export const experiences: Experience[] = [
     period: "March 2024 – January 2025",
     start: "2024-03",
     end: "2025-01",
-    accent: "bg-[#2f5dff] text-white",
+    accent: "bg-neutral-100 text-neutral-900",
     summary:
       "I shipped customer-facing React features in collaboration with design and backend teams, with particular attention to responsive behavior, reusable UI, and production quality.",
     achievements: [
@@ -50,7 +50,7 @@ export const experiences: Experience[] = [
     period: "June 2023 – March 2024",
     start: "2023-06",
     end: "2024-03",
-    accent: "bg-[#ff7f6b]",
+    accent: "bg-neutral-100",
     summary:
       "I developed my production foundations by supporting interface builds, fixing defects, testing responsive behavior, and documenting patterns the team could reuse.",
     achievements: [

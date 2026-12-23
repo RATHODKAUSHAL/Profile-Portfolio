@@ -20,6 +20,6 @@ export default async function BlogOpenGraphImage({
   return renderOgCard({
     eyebrow: post ? `${post.category} · ${post.readTime}` : "Developer Blog",
     title: post?.title ?? "Developer Blog",
-    background: "#fff6c0",
+    background: "#ffffff",
   });
 }

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const skillGroups = [
   {
     title: "Frontend",
-    accent: "bg-[#ffeb3b]",
+    accent: "bg-neutral-100",
     items: [
       {
         name: "React",
@@ -82,7 +82,7 @@ const skillGroups = [
   },
   {
     title: "Mobile Application",
-    accent: "bg-[#7a6cff] text-white",
+    accent: "bg-neutral-100 text-neutral-900",
     items: [
       {
         name: "Expo",
@@ -108,7 +108,7 @@ const skillGroups = [
   },
   {
     title: "Backend",
-    accent: "bg-[#2f5dff] text-white",
+    accent: "bg-neutral-100 text-neutral-900",
     items: [
       {
         name: "Node.js",
@@ -130,7 +130,6 @@ const skillGroups = [
       },
       {
         name: "Laravel",
-        link: { href: "/projects", label: "See Trukky LMS" },
         icon: "/skills/Laravel.png",
         description:
           "I use Laravel to deliver structured backend applications with authentication, validation, and database workflows. It deepened my understanding of MVC and convention-led development.",
@@ -176,7 +175,7 @@ const skillGroups = [
   },
   {
     title: "Tools",
-    accent: "bg-[#ff7f6b]",
+    accent: "bg-neutral-100",
     items: [
       {
         name: "Git",
@@ -248,16 +247,16 @@ export default function SkillsPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pb-20 sm:px-6 lg:gap-20 lg:pb-28">
           <div className="grid grid-cols-12 gap-8">
             <div className="col-span-12 lg:col-span-7">
-              <div className="section-label bg-[#ffeb3b]">Skills</div>
+              <div className="section-label bg-neutral-100">Skills</div>
               <h1 className="display-font text-[clamp(2rem,8vw,4.25rem)] leading-[0.95]">
                 Next.js &amp; React Native developer: Kaushal Rathod&apos;s skills
               </h1>
-              <p className="mt-4 max-w-2xl text-base text-black/75 sm:text-lg">
-                As a Next.js and React Native developer, Kaushal Rathod uses this
-                stack to build full-stack web apps, mobile apps and APIs. Each
+              <p className="mt-4 max-w-2xl text-base text-neutral-600 sm:text-lg">
+                This is the stack I use to build full-stack web apps, mobile
+                apps and APIs. Each
                 card explains how the tool is used in production. Need it for
                 your project? See the{" "}
-                <Link className="font-bold underline underline-offset-4" href="/services">
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/services">
                   development services
                 </Link>
                 .
@@ -265,23 +264,23 @@ export default function SkillsPage() {
             </div>
             <div className="col-span-12 lg:col-span-5">
               <div className="soft-card soft-shadow flex h-full flex-col gap-4 bg-white p-5 sm:p-6">
-                <div className="text-xs font-semibold uppercase text-black/60">
+                <div className="text-xs font-semibold uppercase text-neutral-500">
                   Stack Snapshot
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {highlights.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-2xl border-[2px] border-black bg-[#f7f7f7] px-3 py-3 text-sm font-semibold text-black shadow-[3px_3px_0_0_rgba(0,0,0,1)] sm:px-4"
+                      className="rounded-2xl border border-neutral-200 bg-neutral-50 px-3 py-3 text-sm font-semibold text-neutral-900 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.12)] sm:px-4"
                     >
-                      <div className="text-[11px] uppercase text-black/60">
+                      <div className="text-[11px] uppercase text-neutral-500">
                         {item.label}
                       </div>
                       <div className="text-base">{item.value}</div>
                     </div>
                   ))}
                 </div>
-                <p className="text-sm text-black/70">
+                <p className="text-sm text-neutral-600">
                   Balanced coverage across UI systems, API delivery, and data
                   architecture with modern tooling.
                 </p>
@@ -300,7 +299,7 @@ export default function SkillsPage() {
               </h2>
             </div>
 
-            <ol className="relative mx-auto max-w-5xl before:absolute before:bottom-8 before:left-8 before:top-8 before:w-[3px] before:-translate-x-1/2 before:bg-black lg:before:left-1/2">
+            <ol className="relative mx-auto max-w-5xl before:absolute before:bottom-8 before:left-8 before:top-8 before:w-px before:-translate-x-1/2 before:bg-gradient-to-b before:from-neutral-200 before:via-neutral-200 before:to-transparent lg:before:left-1/2">
               {skills.map((skill, index) => {
                 const isLeft = index % 2 === 0;
 
@@ -310,13 +309,13 @@ export default function SkillsPage() {
                     className="relative mb-8 grid grid-cols-[4rem_minmax(0,1fr)] items-center last:mb-0 lg:mb-10 lg:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)]"
                   >
                     <article
-                      className={`group/card soft-card soft-shadow-sm relative col-start-2 overflow-hidden bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:-rotate-[0.35deg] hover:shadow-[9px_9px_0_0_rgba(0,0,0,0.22)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 lg:row-start-1 ${
+                      className={`group/card soft-card soft-shadow-sm relative col-start-2 overflow-hidden bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:-rotate-[0.35deg] hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.15)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 lg:row-start-1 ${
                         isLeft ? "lg:col-start-1" : "lg:col-start-3"
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute top-1/2 hidden h-[3px] w-8 -translate-y-1/2 bg-black lg:block ${
+                        className={`absolute top-1/2 hidden h-px w-8 -translate-y-1/2 bg-neutral-200 lg:block ${
                           isLeft ? "-right-8" : "-left-8"
                         }`}
                       />
@@ -325,17 +324,17 @@ export default function SkillsPage() {
                           {skill.name}
                         </h3>
                         <span
-                          className={`rounded-full border-2 border-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${skill.accent}`}
+                          className={`rounded-full border border-neutral-200 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${skill.accent}`}
                         >
                           {skill.category}
                         </span>
                       </div>
-                      <p className="text-sm leading-6 text-black/75 sm:text-base sm:leading-7">
+                      <p className="text-sm leading-6 text-neutral-600 sm:text-base sm:leading-7">
                         {skill.description}
                       </p>
                       {skill.link ? (
                         <Link
-                          className="relative z-10 mt-3 inline-block text-sm font-bold underline underline-offset-4"
+                          className="relative z-10 mt-3 inline-block text-sm font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700"
                           href={skill.link.href}
                         >
                           {skill.link.label}
@@ -343,12 +342,12 @@ export default function SkillsPage() {
                       ) : null}
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-0 bottom-0 h-2 origin-left scale-x-0 border-t-2 border-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none ${skill.accent}`}
+                        className={`absolute inset-x-0 bottom-0 h-2 origin-left scale-x-0 border-t-2 border-neutral-200 transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none ${skill.accent}`}
                       />
                     </article>
 
                     <div className="relative z-10 col-start-1 row-start-1 flex justify-center lg:col-start-2">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-black bg-white shadow-[4px_4px_0_0_rgba(0,0,0,0.18)] lg:h-20 lg:w-20">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-neutral-200 bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] lg:h-20 lg:w-20">
                         <Image
                           src={skill.icon}
                           alt={`${skill.name} logo`}

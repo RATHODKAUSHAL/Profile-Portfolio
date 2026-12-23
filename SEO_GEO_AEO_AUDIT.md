@@ -442,7 +442,7 @@ Use on **Home** (replace the 3 current items in `components/sections/HomeExperti
    His core stack is Next.js, React and TypeScript on the frontend; Node.js, Express, Laravel and REST APIs on the backend; PostgreSQL, MySQL, Prisma and Supabase for data; and React Native with Expo for Android and iOS apps. He also handles performance tuning, accessibility and technical SEO. *(48 words)*
 
 4. **How can I hire Kaushal Rathod?**
-   Send a short brief with your goals, timeline and budget through the contact form at kaushalrathod.com/contact, or email rathodkaushal2001@gmail.com. Kaushal works remotely with teams worldwide from Ahmedabad (IST, UTC+5:30) and will follow up with a proposed scope, plan and next steps for your web or mobile project. *(51 words)*
+   Send a short brief with your goals, timeline and budget through the contact form at kaushalrathod.com/contact, or email iamkaushalrathod@gmail.com. Kaushal works remotely with teams worldwide from Ahmedabad (IST, UTC+5:30) and will follow up with a proposed scope, plan and next steps for your web or mobile project. *(51 words)*
 
 5. **Where is Kaushal Rathod based, and does he work remotely?**
    Kaushal is based in Ahmedabad, Gujarat, India, and works remotely with clients and teams worldwide. He collaborates across time zones using clear written scopes, regular demos and Git-based workflows, and he is comfortable joining existing product teams or owning a project end to end from API to app store release. *(51 words)*
@@ -492,7 +492,7 @@ First add the canonical bio to `lib/site.ts`:
     familyName: "Rathod",
     role: "Full Stack & Mobile App Developer",
     bio: "Kaushal Rathod is a full stack and mobile app developer in Ahmedabad, India, building web and mobile products with Next.js, React, Node.js and React Native.",
-    email: "rathodkaushal2001@gmail.com",
+    email: "iamkaushalrathod@gmail.com",
     image: "/Images/profileimage.jpeg",
     employer: { name: "Trukky", url: "https://www.trukky.com", since: "2025-02" }, // confirm URL
     location: { city: "Ahmedabad", region: "Gujarat", country: "India", countryCode: "IN" },

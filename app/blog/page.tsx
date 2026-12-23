@@ -79,9 +79,8 @@ export default function BlogPage() {
               Kaushal Rathod&apos;s blog: Next.js &amp; React Native guides
             </h1>
             <p className="blog-subtitle">
-              Kaushal Rathod writes practical Next.js, React Native and
-              full-stack architecture guides from real production work, with
-              code you can reuse.
+              Practical Next.js, React Native and full-stack architecture
+              guides from my production work, with code you can reuse.
             </p>
             <div className="blog-hero-actions">
               <Link href="/contact" className="soft-btn soft-btn-accent">
@@ -134,13 +133,8 @@ export default function BlogPage() {
           {posts.map((post) => (
             <article key={post.slug} className="blog-card">
               <Link href={`/blog/${post.slug}`} className="blog-card-link">
-                <div className="blog-card-image">
-                  <Image
-                    src={post.coverImage}
-                    alt={`${post.title} cover`}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 360px"
-                  />
+                <div className="blog-card-cover" aria-hidden="true">
+                  <span className="display-font">{post.category}</span>
                 </div>
                 <div className="blog-card-body">
                   <div className="blog-card-meta">

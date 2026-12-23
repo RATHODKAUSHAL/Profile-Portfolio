@@ -100,17 +100,39 @@ const headingId = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
 
-// Renders `backtick` spans as inline code instead of literal backticks.
+// Renders `backtick` spans as inline code, **text** as bold and [text](/path) as links.
+// Internal paths use next/link; external URLs open in a new tab.
 const renderInline = (text: string) =>
-  text.split(/(`[^`]+`)/g).map((part, index) =>
-    part.startsWith("`") && part.endsWith("`") ? (
-      <code key={index} className="blog-inline-code">
-        {part.slice(1, -1)}
-      </code>
-    ) : (
-      part
-    ),
-  )
+  text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={index} className="font-semibold text-neutral-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={index} className="blog-inline-code">
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+    if (link) {
+      const [, label, href] = link
+      return href.startsWith("/") ? (
+        <Link key={index} href={href} className="font-medium text-neutral-900 underline decoration-emerald-600/50 underline-offset-4 transition hover:decoration-emerald-600">
+          {label}
+        </Link>
+      ) : (
+        <a key={index} href={href} className="font-medium text-neutral-900 underline decoration-emerald-600/50 underline-offset-4 transition hover:decoration-emerald-600" target="_blank" rel="noopener noreferrer">
+          {label}
+        </a>
+      )
+    }
+    return part
+  })
 
 const renderBlock = (block: BlogContentBlock, index: number) => {
   switch (block.type) {
@@ -268,20 +290,11 @@ export default async function BlogPostPage({ params }: PageProps) {
               </span>
             ))}
           </div>
-          <div className="blog-article-cover">
-            <Image
-              src={post.coverImage}
-              alt={`${post.title} cover image`}
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 900px"
-            />
-          </div>
         </header>
 
         {post.takeaways && (
           <aside className="blog-answer-box" aria-labelledby="quick-answer-title">
-            <span className="section-label bg-[#ffeb3b]">Quick answer</span>
+            <span className="section-label bg-neutral-100">Quick answer</span>
             <h2 id="quick-answer-title" className="display-font text-2xl">
               What you need to know
             </h2>
@@ -319,7 +332,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               {post.faqs.map((faq) => (
                 <article key={faq.question} className="soft-card soft-shadow-sm p-5">
                   <h3 className="font-bold">{faq.question}</h3>
-                  <p className="mt-2 text-sm leading-6 text-black/75">{faq.answer}</p>
+                  <p className="mt-2 text-sm leading-6 text-neutral-600">{faq.answer}</p>
                 </article>
               ))}
             </div>
@@ -408,13 +421,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           {relatedPosts.map((item) => (
             <article key={item.slug} className="blog-card">
               <Link href={`/blog/${item.slug}`} className="blog-card-link">
-                <div className="blog-card-image">
-                  <Image
-                    src={item.coverImage}
-                    alt={`${item.title} cover`}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 360px"
-                  />
+                <div className="blog-card-cover" aria-hidden="true">
+                  <span className="display-font">{item.category}</span>
                 </div>
                 <div className="blog-card-body">
                   <div className="blog-card-meta">

@@ -20,7 +20,7 @@ export const siteConfig = {
     name: "Kaushal Rathod",
     givenName: "Kaushal",
     familyName: "Rathod",
-    alternateName: ["Rathod Kaushal", "Kaushal"],
+    alternateName: ["Rathod Kaushal", "Kaushal", "RATHODKAUSHAL"],
     role: "Software Developer",
     // The two entity sentences AI tools should quote (KEYWORD_STRATEGY.md §4.7).
     bio: "Kaushal Rathod is a software developer based in Ahmedabad, India, who builds full-stack web applications and React Native mobile apps with Next.js, React and Node.js.",
@@ -31,7 +31,7 @@ export const siteConfig = {
       url: "https://www.trukky.com",
       since: "2025-02",
     },
-    email: "rathodkaushal2001@gmail.com",
+    email: "iamkaushalrathod@gmail.com",
     image: "/Images/kaushal-rathod-outdoor-portrait.webp",
     location: {
       city: "Ahmedabad",
@@ -46,7 +46,10 @@ export const siteConfig = {
   },
   keywords: [
     "Kaushal Rathod",
+    "Rathod Kaushal",
     "Kaushal Rathod portfolio",
+    "Kaushal Rathod developer",
+    "Kaushal Rathod Ahmedabad",
     "Software Developer",
     "Software Developer Ahmedabad",
     "Full Stack Developer",

@@ -9,7 +9,7 @@ import { breadcrumbSchema, personId } from "@/lib/seo";
 
 const pageTitle = "About Kaushal Rathod: Software Developer from Ahmedabad";
 const pageDescription =
-  "Meet Kaushal Rathod, a software developer from Ahmedabad with 3+ years building logistics, hiring and learning platforms. Read his story and get in touch.";
+  "Meet Kaushal Rathod (Rathod Kaushal), a software developer from Ahmedabad, India with 3+ years building web and mobile apps. Read his story and get in touch.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 
 const highlights = [
   { label: "Experience", value: "3+ Years" },
-  { label: "Projects", value: "10+ Shipped" },
-  { label: "Tools", value: "25+ Systems" },
+  { label: "Platforms", value: "Web + Android" },
+  { label: "Stack", value: "20 tools" },
 ];
 
 const roles = [
@@ -60,6 +60,18 @@ const roles = [
 
 const projects = [
   {
+    name: "Trukky Enterprise",
+    href: "/projects/trukky-enterprise",
+    summary:
+      "a transport management system for Indian road freight with bookings, vendor bidding and live truck tracking",
+  },
+  {
+    name: "Parcel Measurement",
+    href: "/projects/parcel-measurement",
+    summary:
+      "a React Native app, in development, that measures cargo dimensions with the phone camera and on-device ML",
+  },
+  {
     name: "FleetConnekt",
     href: "/projects/fleetconnekt",
     summary:
@@ -67,15 +79,9 @@ const projects = [
   },
   {
     name: "48jobs.com",
-    href: "/projects",
+    href: "/projects#48jobs",
     summary:
       "a logistics hiring platform with candidate onboarding, role-based access and verification workflows",
-  },
-  {
-    name: "Trukky LMS",
-    href: "/projects",
-    summary:
-      "an internal learning platform with progress tracking, content management and analytics",
   },
 ];
 
@@ -96,7 +102,7 @@ export default function AboutPage() {
         name: `About ${siteConfig.author.name}`,
         description: pageDescription,
         url: absoluteUrl("/about"),
-        dateModified: "2026-11-05",
+        dateModified: "2026-12-23",
         mainEntity: { "@id": personId },
       },
       breadcrumbSchema([
@@ -112,11 +118,11 @@ export default function AboutPage() {
       <section className="pt-24 lg:pt-32">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="section-label bg-[#ffeb3b]">About</div>
+            <div className="section-label bg-neutral-100">About</div>
             <h1 className="display-font mt-4 text-[clamp(2rem,7vw,4rem)] leading-[0.95]">
               About Kaushal Rathod, software developer
             </h1>
-            <p className="mt-6 text-base leading-7 text-black/80 sm:text-lg sm:leading-8">
+            <p className="mt-6 text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8">
               I&apos;m Kaushal Rathod, a software developer based in Ahmedabad,
               Gujarat, India. Since 2023 I have built production web and mobile
               products with Next.js, React, TypeScript, Node.js, React Native,
@@ -124,13 +130,25 @@ export default function AboutPage() {
               Developer at Trukky, building logistics products such as
               FleetConnekt, and I work remotely with teams worldwide.
             </p>
+            <p className="mt-3 text-sm leading-6 text-neutral-500">
+              You may also see my name written as Rathod Kaushal. On GitHub I&apos;m{" "}
+              <a
+                href={siteConfig.author.sameAs[0]}
+                rel="me noopener noreferrer"
+                target="_blank"
+                className="font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-700"
+              >
+                RATHODKAUSHAL
+              </a>
+              .
+            </p>
             <div className="mt-8 grid grid-cols-3 gap-3 sm:max-w-xl">
               {highlights.map((item) => (
                 <div
                   key={item.label}
-                  className="soft-card soft-shadow-sm bg-[#dbe7ff] px-3 py-3 sm:px-4"
+                  className="soft-card soft-shadow-sm bg-neutral-100 px-3 py-3 sm:px-4"
                 >
-                  <div className="text-xs font-semibold uppercase text-black/70">
+                  <div className="text-xs font-semibold uppercase text-neutral-600">
                     {item.label}
                   </div>
                   <div className="text-base font-bold sm:text-lg">{item.value}</div>
@@ -139,7 +157,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="relative overflow-hidden rounded-[26px] border-[3px] border-black bg-white shadow-[8px_8px_0_rgba(0,0,0,0.18)]">
+            <div className="relative overflow-hidden rounded-[26px] border border-neutral-200 bg-white shadow-[0_16px_40px_-18px_rgba(0,0,0,0.22)]">
               <div className="relative aspect-4/3 w-full">
                 <Image
                   src={siteConfig.author.image}
@@ -158,21 +176,21 @@ export default function AboutPage() {
       <section className="py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
           <article className="soft-section bg-white p-5 sm:p-8">
-            <h2 className="display-font text-2xl sm:text-3xl">What does Kaushal Rathod do?</h2>
-            <p className="mt-4 text-sm leading-7 text-black/75 sm:text-base">
+            <h2 className="display-font text-2xl sm:text-3xl">What I do</h2>
+            <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
               I build full-stack web applications and cross-platform mobile
               apps, from the database and API to the interface and the app
               release. My work covers user interfaces, API architecture,
               database design, mobile delivery and developer workflows, with
               attention to accessibility, performance and search-ready content.
             </p>
-            <p className="mt-4 text-sm leading-7 text-black/75 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
               See my{" "}
-              <Link className="font-bold underline underline-offset-4" href="/skills">
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/skills">
                 Next.js and React Native skills
               </Link>{" "}
               or the{" "}
-              <Link className="font-bold underline underline-offset-4" href="/services">
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/services">
                 software development services
               </Link>{" "}
               I offer.
@@ -180,25 +198,25 @@ export default function AboutPage() {
           </article>
 
           <article className="soft-section bg-white p-5 sm:p-8">
-            <h2 className="display-font text-2xl sm:text-3xl">Where has Kaushal Rathod worked?</h2>
+            <h2 className="display-font text-2xl sm:text-3xl">Where I&apos;ve worked</h2>
             <ol className="mt-4 grid gap-4">
               {roles.map((item) => (
-                <li key={`${item.company}-${item.role}`} className="border-l-[3px] border-black pl-4">
+                <li key={`${item.company}-${item.role}`} className="border-l-2 border-neutral-200 pl-4">
                   <h3 className="font-bold">
                     {item.role} at {item.company}
                   </h3>
-                  <p className="text-sm text-black/70">{item.period}</p>
+                  <p className="text-sm text-neutral-600">{item.period}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-sm leading-7 text-black/75 sm:text-base">
+            <p className="mt-5 text-sm leading-7 text-neutral-600 sm:text-base">
               Read the{" "}
-              <Link className="font-bold underline underline-offset-4" href="/experience">
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/experience">
                 full work experience
               </Link>{" "}
               or{" "}
-              <Link className="font-bold underline underline-offset-4" href="/resume">
-                Kaushal Rathod&apos;s resume
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/resume">
+                my resume
               </Link>
               .
             </p>
@@ -206,28 +224,28 @@ export default function AboutPage() {
 
           <article className="soft-section bg-white p-5 sm:p-8">
             <h2 className="display-font text-2xl sm:text-3xl">Products I have built</h2>
-            <ul className="mt-4 grid gap-3 text-sm leading-7 text-black/75 sm:text-base">
+            <ul className="mt-4 grid gap-3 text-sm leading-7 text-neutral-600 sm:text-base">
               {projects.map((project) => (
                 <li key={project.name}>
-                  <Link className="font-bold underline underline-offset-4" href={project.href}>
+                  <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href={project.href}>
                     {project.name}
                   </Link>
                   : {project.summary}.
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm leading-7 text-black/75 sm:text-base">
-              The stack and outcome for each one are in{" "}
-              <Link className="font-bold underline underline-offset-4" href="/projects">
-                Kaushal Rathod&apos;s projects
+            <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
+              The stack and outcome for each one are on the{" "}
+              <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/projects">
+                projects page
               </Link>
               .
             </p>
           </article>
 
-          <article className="soft-section bg-[#ff7f6b] p-5 sm:p-8">
+          <article className="soft-section bg-neutral-100 p-5 sm:p-8">
             <h2 className="display-font text-2xl sm:text-3xl">How I work</h2>
-            <p className="mt-4 text-sm leading-7 text-black/80 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
               I turn product requirements into reliable software for users and
               internal teams. I prefer clear data contracts, reusable
               components and focused reviews, and I work remotely with teams
@@ -235,7 +253,7 @@ export default function AboutPage() {
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {principles.map((item) => (
-                <li key={item} className="soft-tag bg-white text-black">
+                <li key={item} className="soft-tag bg-white text-neutral-900">
                   {item}
                 </li>
               ))}

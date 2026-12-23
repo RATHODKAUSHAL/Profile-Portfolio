@@ -90,23 +90,23 @@ export default function ExperiencePage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pb-20 sm:px-6 lg:gap-20 lg:pb-28">
           <header className="grid grid-cols-12 gap-8">
             <div className="col-span-12 lg:col-span-8">
-              <div className="section-label bg-[#ffeb3b]">Experience</div>
+              <div className="section-label bg-neutral-100">Experience</div>
               <h1 className="display-font text-[clamp(2rem,8vw,4.25rem)] leading-[0.95]">
                 Kaushal Rathod&apos;s work experience
               </h1>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-black/75 sm:text-lg">
+              <p className="mt-5 max-w-3xl text-base leading-7 text-neutral-600 sm:text-lg">
                 Since 2023, Kaushal Rathod has worked across frontend and full-stack roles,
                 building responsive interfaces, dependable APIs, and practical
                 systems for product and logistics teams. See the{" "}
-                <Link className="font-bold underline underline-offset-4" href="/projects">
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/projects">
                   projects from these roles
                 </Link>{" "}
                 or{" "}
-                <Link className="font-bold underline underline-offset-4" href="/skills">
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/skills">
                   the tools he uses
                 </Link>
                 , or view the{" "}
-                <Link className="font-bold underline underline-offset-4" href="/resume">
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/resume">
                   one-page resume
                 </Link>
                 .
@@ -123,7 +123,7 @@ export default function ExperiencePage() {
                     <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <div>
                       <strong className="block text-lg leading-none">{stat.value}</strong>
-                      <span className="text-xs font-semibold uppercase text-black/60">
+                      <span className="text-xs font-semibold uppercase text-neutral-500">
                         {stat.label}
                       </span>
                     </div>
@@ -144,7 +144,7 @@ export default function ExperiencePage() {
               </h2>
             </div>
 
-            <ol className="relative mx-auto max-w-5xl before:absolute before:bottom-10 before:left-12 before:top-10 before:w-[3px] before:-translate-x-1/2 before:bg-black lg:before:left-1/2">
+            <ol className="relative mx-auto max-w-5xl before:absolute before:bottom-10 before:left-12 before:top-10 before:w-px before:-translate-x-1/2 before:bg-gradient-to-b before:from-neutral-200 before:via-neutral-200 before:to-transparent lg:before:left-1/2">
               {experiences.map((experience, index) => {
                 const isLeft = index % 2 === 0;
 
@@ -154,13 +154,13 @@ export default function ExperiencePage() {
                     className="relative mb-10 grid grid-cols-[6rem_minmax(0,1fr)] items-center last:mb-0 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)]"
                   >
                     <article
-                      className={`group/card soft-card soft-shadow-sm relative col-start-2 overflow-hidden bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:rotate-[0.35deg] hover:shadow-[9px_9px_0_0_rgba(0,0,0,0.22)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 lg:row-start-1 ${
+                      className={`group/card soft-card soft-shadow-sm relative col-start-2 overflow-hidden bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:rotate-[0.35deg] hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.15)] motion-reduce:transform-none motion-reduce:transition-none sm:p-6 lg:row-start-1 ${
                         isLeft ? "lg:col-start-1" : "lg:col-start-3"
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute top-1/2 hidden h-[3px] w-8 -translate-y-1/2 bg-black lg:block ${
+                        className={`absolute top-1/2 hidden h-px w-8 -translate-y-1/2 bg-neutral-200 lg:block ${
                           isLeft ? "-right-8" : "-left-8"
                         }`}
                       />
@@ -171,12 +171,12 @@ export default function ExperiencePage() {
                       </div>
                       <h3 className="display-font text-xl transition-transform duration-300 group-hover/card:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none sm:text-2xl">
                         {experience.role}{" "}
-                        <span className="text-black/60">at {experience.company}</span>
+                        <span className="text-neutral-500">at {experience.company}</span>
                       </h3>
-                      <p className="mt-3 text-sm leading-6 text-black/75 sm:text-base">
+                      <p className="mt-3 text-sm leading-6 text-neutral-600 sm:text-base">
                         {experience.summary}
                       </p>
-                      <ul className="mt-4 grid gap-2 text-sm leading-6 text-black/75">
+                      <ul className="mt-4 grid gap-2 text-sm leading-6 text-neutral-600">
                         {experience.achievements.map((achievement) => (
                           <li key={achievement} className="flex gap-2">
                             <Rocket className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -193,12 +193,12 @@ export default function ExperiencePage() {
                       </div>
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-0 bottom-0 h-2 origin-left scale-x-0 border-t-2 border-black transition-transform duration-300 group-hover/card:scale-x-100 motion-reduce:transition-none ${experience.accent}`}
+                        className={`absolute inset-x-0 bottom-0 h-2 origin-left scale-x-0 border-t-2 border-neutral-200 transition-transform duration-300 group-hover/card:scale-x-100 motion-reduce:transition-none ${experience.accent}`}
                       />
                     </article>
 
                     <div className="relative z-10 col-start-1 row-start-1 flex justify-center lg:col-start-2">
-                      <div className={`flex h-20 w-20 flex-col items-center justify-center rounded-full border-[3px] border-black px-2 text-center shadow-[4px_4px_0_0_rgba(0,0,0,0.18)] transition-transform duration-300 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none lg:h-28 lg:w-28 ${experience.accent}`}>
+                      <div className={`flex h-20 w-20 flex-col items-center justify-center rounded-full border border-neutral-200 px-2 text-center shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] transition-transform duration-300 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none lg:h-28 lg:w-28 ${experience.accent}`}>
                         <strong className="text-xs leading-tight lg:text-sm">
                           {experience.company}
                         </strong>

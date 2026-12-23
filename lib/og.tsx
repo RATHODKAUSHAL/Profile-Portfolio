@@ -27,9 +27,11 @@ export function renderOgCard({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background,
-          border: "16px solid #000000",
+          backgroundColor: background,
+          backgroundImage:
+            "radial-gradient(circle at 0% 0%, #f0f0f0 0%, rgba(0,0,0,0.0) 55%), radial-gradient(circle at 100% 100%, #f5f5f5 0%, rgba(0,0,0,0.0) 55%)",
           fontFamily: "sans-serif",
+          color: "#0a0a0a",
         }}
       >
         <div
@@ -37,13 +39,12 @@ export function renderOgCard({
             display: "flex",
             alignSelf: "flex-start",
             fontSize: 26,
-            fontWeight: 700,
-            letterSpacing: 3,
-            textTransform: "uppercase",
-            border: "4px solid #000000",
+            fontWeight: 600,
+            border: "2px solid #e5e5e5",
             borderRadius: 999,
             padding: "8px 24px",
-            background: "#ffeb3b",
+            background: "#f5f5f5",
+            color: "#0a0a0a",
           }}
         >
           {eyebrow}
@@ -52,16 +53,17 @@ export function renderOgCard({
           style={{
             display: "flex",
             fontSize: title.length > 48 ? 64 : 80,
-            fontWeight: 800,
+            fontWeight: 700,
             lineHeight: 1.05,
-            color: "#000000",
+            letterSpacing: -2,
+            color: "#0a0a0a",
           }}
         >
           {title}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#737373" }}>
           <span>{subtitle}</span>
-          <span style={{ fontWeight: 700 }}>
+          <span style={{ fontWeight: 700, color: "#0a0a0a" }}>
             {new URL(siteConfig.siteUrl).host}
           </span>
         </div>

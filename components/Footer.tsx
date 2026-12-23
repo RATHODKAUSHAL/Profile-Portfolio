@@ -1,126 +1,116 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import BackToTop from "@/components/BackToTop";
+import FooterSignOff from "@/components/FooterSignOff";
+import { siteConfig } from "@/lib/site";
 
-const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+const quickLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Skills", href: "/skills" },
+  { name: "Projects", href: "/projects" },
+  { name: "Blog", href: "/blog" },
+  { name: "Experience", href: "/experience" },
+  { name: "Resume", href: "/resume" },
+  { name: "Contact", href: "/contact" },
+];
 
+const socialLinks = [
+  { icon: Github, href: "https://github.com/RATHODKAUSHAL", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/kaushal-rathod-dev/", label: "LinkedIn" },
+  { icon: Mail, href: `mailto:${siteConfig.author.email}`, label: "Email" },
+];
+
+export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const quickLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Skills", href: "/skills" },
-    { name: "Projects", href: "/projects" },
-    { name: "Blog", href: "/blog" },
-    { name: "Experience", href: "/experience" },
-    { name: "Resume", href: "/resume" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const socialLinks = [
-    {
-      icon: <Github className="h-5 w-5" />,
-      href: "https://github.com/RATHODKAUSHAL",
-      label: "GitHub",
-    },
-    {
-      icon: <Linkedin className="h-5 w-5" />,
-      href: "https://www.linkedin.com/in/kaushal-rathod-dev/",
-      label: "LinkedIn",
-    },
-    {
-      icon: <Mail className="h-5 w-5" />,
-      href: "mailto:rathodkaushal2001@gmail.com",
-      label: "Email",
-    },
-  ];
-
   return (
-    <footer className="relative border-t-4 border-black bg-white">
-      <div className="absolute -top-6 left-1/2 -translate-x-1/2">
-        <button
-          onClick={scrollToTop}
-          className="soft-btn soft-btn-accent h-12 w-12"
-          aria-label="Back to top"
-        >
-          <ArrowUp className="h-5 w-5" />
-        </button>
-      </div>
-
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-16 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <div className="text-xl font-semibold sm:text-2xl">Kaushal Rathod</div>
-              <div className="text-sm font-semibold uppercase text-black/60">
-                Software Developer
-              </div>
-            </Link>
-            <p className="text-sm text-black/70">
+    <footer className="relative overflow-hidden border-t border-neutral-200/80 bg-white">
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-[radial-gradient(50%_100%_at_50%_100%,rgba(0,0,0,0.032),transparent_70%)]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-8 pt-16 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="max-w-sm space-y-4">
+            <p className="text-lg font-semibold tracking-tight text-neutral-900">
+              Let&apos;s build something people enjoy using.
+            </p>
+            <p className="text-sm leading-6 text-neutral-500">
               Kaushal Rathod is a software developer based in Ahmedabad, India,
               who builds full-stack web applications and React Native mobile
               apps with Next.js, React and Node.js.
             </p>
+            <Link href="/contact" className="soft-btn soft-btn-accent min-h-10 py-2">
+              Start a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase text-black/60">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">
               Pages
             </h2>
-            <div className="mt-4 flex flex-col gap-2 text-sm font-semibold">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {quickLinks.map((link) => (
-                <Link key={link.name} href={link.href} className="hover:underline">
-                  {link.name}
-                </Link>
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-neutral-600 transition-colors hover:text-neutral-900"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase text-black/60">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">
               Contact
             </h2>
-            <div className="mt-4 flex flex-col gap-2 text-sm text-black/70">
-              <span>rathodkaushal2001@gmail.com</span>
-              <span>Ahmedabad, India · Remote worldwide</span>
-              <span>Available for collaborations</span>
+            <div className="mt-4 space-y-2.5 text-sm text-neutral-600">
+              <a
+                href={`mailto:${siteConfig.author.email}`}
+                className="block break-all transition-colors hover:text-neutral-900"
+              >
+                {siteConfig.author.email}
+              </a>
+              <p className="flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-neutral-400" aria-hidden="true" />
+                Ahmedabad, India · Remote worldwide
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="home-status-dot" aria-hidden="true" />
+                Open to freelance projects
+              </p>
             </div>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-semibold uppercase text-black/60">
-              Follow
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  {...(social.href.startsWith("http")
-                    ? { target: "_blank", rel: "me noopener noreferrer" }
-                    : {})}
-                  aria-label={social.label}
-                  className="soft-card soft-shadow-sm flex h-11 w-11 items-center justify-center"
-                >
-                  {social.icon}
-                </a>
+            <ul className="mt-5 flex gap-2">
+              {socialLinks.map(({ icon: Icon, href, label }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "me noopener noreferrer" }
+                      : {})}
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-[color,border-color,transform] hover:-translate-y-0.5 hover:border-neutral-200 hover:text-neutral-900"
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t-[3px] border-black/80 pt-6 text-xs font-semibold uppercase text-black/60 md:flex-row md:items-center">
-          <div>&copy; {currentYear} Kaushal Rathod Portfolio</div>
+        <FooterSignOff />
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-neutral-200/80 pt-6 text-sm text-neutral-500 sm:flex-row">
+          <p>&copy; {currentYear} Kaushal Rathod. Built with Next.js.</p>
+          <BackToTop />
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

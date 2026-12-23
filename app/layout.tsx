@@ -1,24 +1,28 @@
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, Syne } from "next/font/google"
+import { Geist, Great_Vibes } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import ClientLayout from "@/components/ClientLayout"
+import RouteProgress from "@/components/RouteProgress"
+import SignatureLoader, { signatureSeenScript } from "@/components/SignatureLoader"
 import JsonLd from "@/components/JsonLd"
-import Script from "next/script"
+import AnalyticsConsent from "@/components/AnalyticsConsent"
 import { absoluteUrl, siteConfig } from "@/lib/site"
 import { personId, websiteId } from "@/lib/seo"
 
 // Fonts
-const spaceGrotesk = Space_Grotesk({
+const geist = Geist({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 })
 
-const syne = Syne({
+// Script face for the signature loader. "block" avoids a fallback-font flash
+// while the name is being written.
+const greatVibes = Great_Vibes({
   subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
+  weight: "400",
+  variable: "--font-signature",
+  display: "block",
 })
 
 // ✅ CORRECT place for viewport + themeColor
@@ -26,7 +30,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#ffeb3b",
+  themeColor: "#ffffff",
 }
 
 // ✅ metadata WITHOUT viewport / themeColor
@@ -82,6 +86,10 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "GianrNYJnwhD4DHgw_SMpVb-c5zT7GFtPq_vKJs98do",
+    // Set BING_SITE_VERIFICATION to the code from Bing Webmaster Tools.
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
 }
 
@@ -104,12 +112,22 @@ export default function RootLayout({
     description: author.longBio,
     url: siteConfig.siteUrl,
     mainEntityOfPage: absoluteUrl("/about"),
-    image: {
-      "@type": "ImageObject",
-      url: absoluteUrl(author.image),
-      width: 1600,
-      height: 1200,
-    },
+    image: [
+      {
+        "@type": "ImageObject",
+        url: absoluteUrl("/Images/kaushal-rathod-software-developer.webp"),
+        width: 1122,
+        height: 1402,
+        caption: `${author.name}, software developer`,
+      },
+      {
+        "@type": "ImageObject",
+        url: absoluteUrl(author.image),
+        width: 1600,
+        height: 1200,
+        caption: `${author.name} in Ahmedabad`,
+      },
+    ],
     email: `mailto:${author.email}`,
     sameAs: author.sameAs,
     nationality: { "@type": "Country", name: author.location.country },
@@ -153,6 +171,15 @@ export default function RootLayout({
       "Technical SEO",
       "Web performance",
     ],
+    // Ties the person to the work he built, so search engines and AI tools
+    // connect "Kaushal Rathod" with these projects (ids match each case study).
+    workExample: [
+      { "@id": `${absoluteUrl("/projects/trukky-enterprise")}#project`, name: "Trukky Enterprise", url: absoluteUrl("/projects/trukky-enterprise") },
+      { "@id": `${absoluteUrl("/projects/parcel-measurement")}#project`, name: "Parcel Measurement", url: absoluteUrl("/projects/parcel-measurement") },
+      { "@id": `${absoluteUrl("/projects/oryen-solutions")}#project`, name: "Oryen Solutions website", url: absoluteUrl("/projects/oryen-solutions") },
+      { "@type": "SoftwareApplication", name: "FleetConnekt", url: absoluteUrl("/projects/fleetconnekt") },
+      { "@type": "WebSite", name: "48jobs.com", url: "https://48jobs.com" },
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "project enquiries",
@@ -179,35 +206,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: signatureSeenScript }} />
+        <noscript>
+          <style>{`[data-animated-content]{visibility:visible!important}`}</style>
+        </noscript>
         {author.sameAs.map((href) => (
           <link key={href} rel="me" href={href} />
         ))}
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${syne.variable} antialiased`}
+        className={`${geist.variable} ${greatVibes.variable} antialiased`}
       >
-        <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-779KQ6LCER"
-        strategy="afterInteractive"
-      />
-
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-779KQ6LCER');
-        `}
-      </Script>
+        <SignatureLoader />
+        <RouteProgress />
         <JsonLd data={[personSchema, websiteSchema]} />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ClientLayout>{children}</ClientLayout>
-        </ThemeProvider>
+        <ClientLayout>{children}</ClientLayout>
+        <AnalyticsConsent />
       </body>
     </html>
   )

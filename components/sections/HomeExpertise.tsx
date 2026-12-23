@@ -1,28 +1,39 @@
-import { Gauge, Layers, Smartphone, Plus } from "lucide-react";
+import { Gauge, Layers, Plus, Smartphone } from "lucide-react";
 import Link from "next/link";
+import CountUp from "@/components/reactbits/CountUp";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import { Badge } from "@/components/ui/badge";
 
 const services = [
   {
     title: "Full-stack web applications",
     icon: Layers,
-    accent: "bg-[#ffeb3b]",
+    accent: "from-neutral-100 to-neutral-100 text-neutral-900",
     description:
       "Product interfaces, server-rendered Next.js pages, Node.js APIs, authentication flows, and relational data models built as one maintainable system.",
   },
   {
     title: "Mobile application development",
     icon: Smartphone,
-    accent: "bg-[#dbe7ff]",
+    accent: "from-neutral-100 to-neutral-100 text-neutral-900",
     description:
       "Cross-platform React Native and Expo applications with Android delivery, device permissions, push notifications, and API integrations.",
   },
   {
     title: "Performance and discoverability",
     icon: Gauge,
-    accent: "bg-[#ffe0da]",
+    accent: "from-neutral-100 to-neutral-100 text-neutral-700",
     description:
       "Accessible interfaces, Core Web Vitals-conscious implementation, semantic content, metadata, and structured data for search-ready launches.",
   },
+];
+
+// Every number here can be checked against the Experience and Skills pages.
+const numbers = [
+  { to: 3, suffix: "+", label: "Years of production work" },
+  { to: 20, suffix: "", label: "Tools in my everyday stack" },
+  { to: 2, suffix: "", label: "Platforms shipped: web & Android" },
 ];
 
 export const homeFaqs = [
@@ -34,7 +45,7 @@ export const homeFaqs = [
   {
     question: "What does Kaushal Rathod do?",
     answer:
-      "Kaushal builds full-stack web applications, cross-platform mobile apps and internal tools for operations teams. His work includes FleetConnekt, a highway logistics app with a verified transporter directory and digital lorry receipts; 48jobs.com, a logistics hiring platform; and Trukky LMS, a learning platform with progress tracking and analytics.",
+      "Kaushal builds full-stack web applications, cross-platform mobile apps and internal tools for operations teams. His work includes FleetConnekt, a highway logistics app with a verified transporter directory and digital lorry receipts; 48jobs.com, a logistics hiring platform; and Zestify, an e-commerce storefront with an admin suite.",
   },
   {
     question: "Where is Kaushal Rathod based?",
@@ -44,7 +55,7 @@ export const homeFaqs = [
   {
     question: "How can I hire Kaushal Rathod?",
     answer:
-      "Send a short brief with your goals, budget and timeline through the contact page at kaushalrathod.com/contact, or email rathodkaushal2001@gmail.com. Kaushal reviews every enquiry and follows up by email with questions, a proposed scope and the next steps for your web or mobile project.",
+      "Send a short brief with your goals, budget and timeline through the contact page at kaushalrathod.com/contact, or email iamkaushalrathod@gmail.com. Kaushal reviews every enquiry and follows up by email with questions, a proposed scope and the next steps for your web or mobile project.",
   },
   {
     question: "What tools and skills does Kaushal Rathod use?",
@@ -62,85 +73,106 @@ export default function HomeExpertise() {
   return (
     <section className="py-16 lg:py-24" aria-labelledby="expertise-title">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 sm:px-6">
-        <header className="max-w-3xl">
-          <div className="section-label bg-[#ffeb3b]">Services &amp; expertise</div>
+        <AnimatedContent distance={40} duration={0.8} blur={4} className="max-w-3xl">
+          <Badge>Services &amp; expertise</Badge>
           <h2
             id="expertise-title"
-            className="display-font mt-4 text-[clamp(2rem,7vw,3.5rem)] leading-[0.95]"
+            className="display-font mt-4 text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.05]"
           >
-            From product idea to production-ready software.
+            From product idea to <span className="text-gradient">production-ready</span> software.
           </h2>
-          <p className="mt-4 text-base leading-7 text-black/70 sm:text-lg">
+          <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
             I help teams turn operational problems into fast, accessible web
             and mobile products, with clear architecture and dependable delivery.
             See the full list of{" "}
-            <Link className="font-bold underline underline-offset-4" href="/services">
+            <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700" href="/services">
               software development services
             </Link>
             .
           </p>
-        </header>
+        </AnimatedContent>
 
         <div className="grid gap-5 md:grid-cols-3">
           {services.map((service, index) => {
             const Icon = service.icon;
-
             return (
-              <article
-                key={service.title}
-                className="soft-card soft-shadow-sm flex flex-col bg-white p-5 sm:p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border-[3px] border-black ${service.accent}`}
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <span className="display-font text-sm text-black/40">0{index + 1}</span>
-                </div>
-                <h3 className="mt-5 text-xl font-bold leading-snug">{service.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-black/70">
-                  {service.description}
-                </p>
-              </article>
+              <AnimatedContent distance={40} duration={0.8} blur={4} key={service.title} className="h-full" delay={index * 0.08}>
+                <SpotlightCard
+                  theme="light"
+                  spotlightColor="#0a0a0a"
+                  className="soft-card soft-shadow-sm flex h-full flex-col !rounded-[18px] !p-6 transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${service.accent}`}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-medium text-neutral-300">0{index + 1}</span>
+                  </div>
+                  <h3 className="mt-6 text-lg font-semibold tracking-tight text-neutral-900">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-6 text-neutral-600">{service.description}</p>
+                </SpotlightCard>
+              </AnimatedContent>
             );
           })}
         </div>
 
-        <section
-          className="soft-section grid gap-6 bg-white p-5 sm:p-8 lg:grid-cols-[1fr_2fr] lg:gap-10"
-          aria-labelledby="home-faq-title"
-        >
-          <div>
-            <h2 id="home-faq-title" className="display-font text-2xl leading-tight sm:text-3xl">
-              Frequently asked questions
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-black/70">
-              Quick answers about who I am and how I work. Read the{" "}
-              <Link className="font-bold underline underline-offset-4" href="/about">
-                full story about Kaushal Rathod
-              </Link>{" "}
-              or{" "}
-              <Link className="font-bold underline underline-offset-4" href="/contact">
-                ask me directly
-              </Link>
-              .
-            </p>
-          </div>
-          <div className="divide-y-2 divide-black border-y-2 border-black">
-            {homeFaqs.map((faq, index) => (
-              <details key={faq.question} className="home-faq group" open={index === 0}>
-                <summary className="flex items-center justify-between gap-4 py-4">
-                  <h3 className="font-bold">{faq.question}</h3>
-                  <span className="home-faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-black bg-[#ffeb3b]">
-                    <Plus className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                </summary>
-                <p className="pb-5 pr-12 text-sm leading-6 text-black/70">{faq.answer}</p>
-              </details>
+        <AnimatedContent distance={40} duration={0.8} blur={4}>
+          <dl className="grid overflow-hidden rounded-3xl border border-neutral-200/80 bg-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur sm:grid-cols-3">
+            {numbers.map((item, index) => (
+              <div
+                key={item.label}
+                className={`flex flex-col-reverse gap-1 px-6 py-6 sm:px-8 ${index > 0 ? "border-t border-neutral-200/80 sm:border-l sm:border-t-0" : ""}`}
+              >
+                <dt className="text-sm text-neutral-500">{item.label}</dt>
+                <dd className="text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
+                  <CountUp to={item.to} suffix={item.suffix} duration={2} className="tabular-nums" />
+                </dd>
+              </div>
             ))}
-          </div>
-        </section>
+          </dl>
+        </AnimatedContent>
+
+        <AnimatedContent distance={40} duration={0.8} blur={4}>
+          <section
+            className="soft-section grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_2fr] lg:gap-12"
+            aria-labelledby="home-faq-title"
+          >
+            <div>
+              <Badge>FAQ</Badge>
+              <h2 id="home-faq-title" className="display-font mt-4 text-2xl leading-tight sm:text-3xl">
+                Frequently asked questions
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-neutral-600">
+                Quick answers about who I am and how I work. Read the{" "}
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4" href="/about">
+                  full story
+                </Link>{" "}
+                or{" "}
+                <Link className="font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4" href="/contact">
+                  ask me directly
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="divide-y divide-neutral-200/80">
+              {homeFaqs.map((faq, index) => (
+                <details key={faq.question} className="home-faq group" open={index === 0}>
+                  <summary className="flex items-center justify-between gap-4 py-4">
+                    <h3 className="font-medium text-neutral-900">{faq.question}</h3>
+                    <span className="home-faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-500">
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <p className="pb-5 pr-12 text-sm leading-6 text-neutral-600">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </AnimatedContent>
       </div>
     </section>
   );

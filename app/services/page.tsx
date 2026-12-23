@@ -33,7 +33,7 @@ const services = [
   {
     id: "web-applications",
     icon: Layers,
-    accent: "bg-[#ffeb3b]",
+    accent: "bg-neutral-100",
     title: "Full-stack web application development",
     subtitle: "Next.js developer",
     description:
@@ -45,12 +45,12 @@ const services = [
       "Fast, accessible pages that search engines can index",
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-    proof: { href: "/projects", label: "See 48jobs.com and Trukky LMS" },
+    proof: { href: "/projects/trukky-enterprise", label: "See the Trukky Enterprise case study" },
   },
   {
     id: "mobile-apps",
     icon: Smartphone,
-    accent: "bg-[#dbe7ff]",
+    accent: "bg-neutral-100",
     title: "Mobile app development",
     subtitle: "React Native & Expo developer",
     description:
@@ -67,7 +67,7 @@ const services = [
   {
     id: "apis",
     icon: Server,
-    accent: "bg-[#ffe0da]",
+    accent: "bg-neutral-100",
     title: "APIs and backend development",
     subtitle: "Node.js & Laravel developer",
     description:
@@ -84,7 +84,7 @@ const services = [
   {
     id: "performance-seo",
     icon: Gauge,
-    accent: "bg-[#fff3ad]",
+    accent: "bg-neutral-100",
     title: "Performance and technical SEO",
     subtitle: "Core Web Vitals & search-ready launches",
     description:
@@ -96,7 +96,7 @@ const services = [
       "Content that AI assistants can read and cite",
     ],
     stack: ["Next.js", "Lighthouse", "Schema.org", "Search Console"],
-    proof: { href: "/blog/nextjs-performance-playbook-india", label: "Read the Next.js performance playbook" },
+    proof: { href: "/projects/oryen-solutions", label: "See the Oryen Solutions SEO + GEO case study" },
   },
 ];
 
@@ -180,11 +180,11 @@ export default function ServicesPage() {
       <section className="pt-24 lg:pt-32">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="max-w-3xl">
-            <div className="section-label bg-[#ffeb3b]">Services</div>
+            <div className="section-label bg-neutral-100">Services</div>
             <h1 className="display-font mt-4 text-[clamp(2rem,7vw,4rem)] leading-[0.95]">
               Software developer in Ahmedabad: web &amp; mobile app services
             </h1>
-            <p className="mt-6 text-base leading-7 text-black/80 sm:text-lg sm:leading-8">
+            <p className="mt-6 text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8">
               I&apos;m Kaushal Rathod, a software developer in Ahmedabad, India.
               I build full-stack web applications, React Native mobile apps and
               the APIs behind them for startups and operations teams, and I
@@ -195,7 +195,7 @@ export default function ServicesPage() {
                 Start a project <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link className="soft-btn" href="/projects">
-                See Kaushal Rathod&apos;s projects
+                See my projects
               </Link>
             </div>
           </div>
@@ -214,17 +214,17 @@ export default function ServicesPage() {
                 className="soft-card soft-shadow-sm flex scroll-mt-28 flex-col bg-white p-5 sm:p-7"
               >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl border-[3px] border-black ${service.accent}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-neutral-200 ${service.accent}`}
                 >
                   <Icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
-                <p className="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-black/60">
+                <p className="mt-5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-neutral-500">
                   {service.subtitle}
                 </p>
                 <h2 className="display-font mt-2 text-2xl leading-tight">{service.title}</h2>
-                <p className="mt-3 text-sm leading-6 text-black/75">{service.description}</p>
+                <p className="mt-3 text-sm leading-6 text-neutral-600">{service.description}</p>
                 <h3 className="mt-5 text-sm font-bold uppercase tracking-[0.08em]">What&apos;s included</h3>
-                <ul className="mt-2 grid list-disc gap-1.5 pl-5 text-sm leading-6 text-black/75">
+                <ul className="mt-2 grid list-disc gap-1.5 pl-5 text-sm leading-6 text-neutral-600">
                   {service.includes.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -237,7 +237,7 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <Link
-                  className="mt-auto pt-6 text-sm font-bold underline underline-offset-4"
+                  className="mt-auto pt-6 text-sm font-semibold text-neutral-900 underline decoration-neutral-200 underline-offset-4 hover:decoration-neutral-700"
                   href={service.proof.href}
                 >
                   {service.proof.label}
@@ -256,9 +256,9 @@ export default function ServicesPage() {
           <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="soft-card soft-shadow-sm bg-white p-5">
-                <span className="display-font text-sm text-black/50">0{index + 1}</span>
+                <span className="display-font text-sm text-neutral-500">0{index + 1}</span>
                 <h3 className="mt-2 text-lg font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-black/75">{step.text}</p>
+                <p className="mt-2 text-sm leading-6 text-neutral-600">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -271,7 +271,7 @@ export default function ServicesPage() {
             <h2 id="services-faq-title" className="display-font text-2xl leading-tight sm:text-3xl">
               Hire a freelance software developer in Ahmedabad
             </h2>
-            <p className="mt-3 text-sm leading-6 text-black/70">
+            <p className="mt-3 text-sm leading-6 text-neutral-600">
               Common questions before starting a project.
             </p>
             <Link className="soft-btn soft-btn-dark mt-5" href="/contact">
@@ -282,7 +282,7 @@ export default function ServicesPage() {
             {faqs.map((faq) => (
               <article key={faq.question} className="soft-section bg-white p-5">
                 <h3 className="font-bold">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-6 text-black/75">{faq.answer}</p>
+                <p className="mt-2 text-sm leading-6 text-neutral-600">{faq.answer}</p>
               </article>
             ))}
           </div>

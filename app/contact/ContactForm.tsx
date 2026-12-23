@@ -36,7 +36,7 @@ export default function ContactForm() {
       <div className="flex flex-col items-start gap-4 py-6" role="status" aria-live="polite">
         <CheckCircle2 className="h-10 w-10" strokeWidth={2.5} aria-hidden="true" />
         <h2 className="display-font text-2xl sm:text-3xl">Message sent</h2>
-        <p className="max-w-xl text-base leading-7 text-black/75">{state.message}</p>
+        <p className="max-w-xl text-base leading-7 text-neutral-600">{state.message}</p>
         <button type="button" className="soft-btn" onClick={() => setShowForm(true)}>
           Send another enquiry
         </button>
@@ -80,7 +80,7 @@ function ContactFields({ state, formAction, isPending }: FieldsProps) {
     defaultValue: values[name] ?? "",
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `contact-${name}-error` : undefined,
-    className: `soft-input ${errors[name] ? "border-[#b42318]" : ""}`,
+    className: `soft-input ${errors[name] ? "border-[#171717]" : ""}`,
   });
 
   return (
@@ -117,9 +117,8 @@ function ContactFields({ state, formAction, isPending }: FieldsProps) {
       <Field
         name="phone"
         label="Mobile number"
-        required
         error={errors.phone}
-        hint="Include the country code if you're outside India."
+        hint="If you'd like a call. Include the country code if you're outside India."
         className="sm:col-span-6"
       >
         <input
@@ -130,7 +129,6 @@ function ContactFields({ state, formAction, isPending }: FieldsProps) {
           placeholder="+91 98765 43210"
           pattern="\+?[0-9\s()\-]{7,20}"
           maxLength={20}
-          required
         />
       </Field>
 
@@ -200,7 +198,7 @@ function ContactFields({ state, formAction, isPending }: FieldsProps) {
         <p
           role="status"
           aria-live="polite"
-          className={`text-sm font-semibold ${state.status === "error" ? "text-[#b42318]" : "text-black/60"}`}
+          className={`text-sm font-semibold ${state.status === "error" ? "text-[#171717]" : "text-neutral-500"}`}
         >
           {state.status === "error" ? state.message : "Fields marked * are required."}
         </p>
@@ -224,15 +222,15 @@ function Field({ name, label, required, error, hint, className = "", children }:
     <div className={`col-span-12 flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={`contact-${name}`} className="text-sm font-semibold">
         {label}
-        {required ? <span aria-hidden="true"> *</span> : <span className="font-normal text-black/50"> (optional)</span>}
+        {required ? <span aria-hidden="true"> *</span> : <span className="font-normal text-neutral-500"> (optional)</span>}
       </label>
       {children}
       {error ? (
-        <p id={`contact-${name}-error`} className="text-sm font-semibold text-[#b42318]">
+        <p id={`contact-${name}-error`} className="text-sm font-semibold text-[#171717]">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-xs text-black/60">{hint}</p>
+        <p className="text-xs text-neutral-500">{hint}</p>
       ) : null}
     </div>
   );

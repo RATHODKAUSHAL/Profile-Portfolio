@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { siteConfig } from "@/lib/site";
 import {
   budgetOptions,
@@ -24,6 +25,39 @@ const MIN_MESSAGE_LENGTH = 20;
 // Humans need a few seconds to fill the form; instant submissions are bots.
 const MIN_FILL_TIME_MS = 3000;
 
+// At most RATE_LIMIT sends per visitor IP per window. Kept in memory, so on
+// serverless hosting it is per instance: it stops bursts, not a determined attacker.
+const RATE_LIMIT = 3;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const recentSends = new Map<string, number[]>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (recentSends.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) {
+    recentSends.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  recentSends.set(ip, recent);
+  // Drop stale entries so the map can't grow without bound.
+  if (recentSends.size > 1000) {
+    for (const [key, times] of recentSends) {
+      if (times.every((time) => now - time >= RATE_WINDOW_MS)) recentSends.delete(key);
+    }
+  }
+  return false;
+}
+
+async function visitorIp() {
+  const headerList = await headers();
+  return (
+    headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headerList.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -42,7 +76,7 @@ function validate(values: Record<ContactField, string>) {
     errors.email = "Please enter a valid email address.";
   }
   const digits = values.phone.replace(/\D/g, "");
-  if (!/^\+?[\d\s()-]+$/.test(values.phone) || digits.length < 7 || digits.length > 15) {
+  if (values.phone && (!/^\+?[\d\s()-]+$/.test(values.phone) || digits.length < 7 || digits.length > 15)) {
     errors.phone = "Please enter a valid mobile number, including the country code if outside India.";
   }
   if (!(projectTypeOptions as readonly string[]).includes(values.projectType)) {
@@ -78,7 +112,7 @@ function buildEmail(values: Record<ContactField, string>) {
   const rows: Array<[string, string]> = [
     ["Name / Company", values.name],
     ["Email", values.email],
-    ["Mobile", values.phone],
+    ["Mobile", values.phone || "Not given"],
     ["Project type", values.projectType],
     ["Budget", values.budget],
     ["Timeline", values.timeline || "Not specified"],
@@ -93,7 +127,7 @@ function buildEmail(values: Record<ContactField, string>) {
           .map(
             ([label, value]) => `
           <tr>
-            <td style="padding:8px 12px;border:1px solid #ddd;background:#fff8c4;font-weight:bold;width:160px">${label}</td>
+            <td style="padding:8px 12px;border:1px solid #ddd;background:#f5f5f5;font-weight:bold;width:160px">${label}</td>
             <td style="padding:8px 12px;border:1px solid #ddd">${escapeHtml(value)}</td>
           </tr>`,
           )
@@ -128,9 +162,13 @@ export async function sendEnquiry(
   }
 
   const startedAt = Number(formData.get("startedAt"));
+  // The page sets startedAt when the form opens: a missing or invalid value means
+  // the request didn't come from the form, so it is treated as a bot too.
   const isBot =
     String(formData.get("company_website") ?? "") !== "" ||
-    (Number.isFinite(startedAt) && Date.now() - startedAt < MIN_FILL_TIME_MS);
+    !Number.isFinite(startedAt) ||
+    startedAt <= 0 ||
+    Date.now() - startedAt < MIN_FILL_TIME_MS;
   if (isBot) {
     // Pretend success so bots don't learn to adapt.
     return { status: "success", message: "Thanks! Your message has been sent.", submittedAt: Date.now() };
@@ -142,6 +180,15 @@ export async function sendEnquiry(
       status: "error",
       message: "Please fix the highlighted fields.",
       errors,
+      values,
+      submittedAt: Date.now(),
+    };
+  }
+
+  if (isRateLimited(await visitorIp())) {
+    return {
+      status: "error",
+      message: `You've sent several messages in a short time. Please wait a few minutes, or email ${siteConfig.author.email}.`,
       values,
       submittedAt: Date.now(),
     };
